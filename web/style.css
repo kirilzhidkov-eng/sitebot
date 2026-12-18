@@ -1,10 +1,14 @@
 :root {
-  --ink: #39291f;
+  --ink: #68462f;
+  /* Retain the white paper and tint the original monochrome strokes. */
+  --ink-filter: grayscale(1) invert(1) brightness(0.5785) sepia(1) saturate(0.88) hue-rotate(161deg) invert(1);
+  --veil: #946c4973;
+  color-scheme: only light;
   --warm: #905d38;
   --accent: #865331;
   --line: #decebc;
   --cream: #fcf8f2;
-  --muted: #735f50;
+  --muted: #795a43;
   --white: #fffcf8;
   font:
     16px/1.5 "Helvetica Neue",
@@ -46,6 +50,18 @@ a {
     color 0.22s,
     transform 0.22s;
   touch-action: manipulation;
+}
+::selection {
+  color: var(--ink);
+  background: #efdbc3;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: var(--ink-filter);
 }
 button {
   border: none;
@@ -114,7 +130,10 @@ nav,
 .brand {
   width: 206px;
   mix-blend-mode: multiply;
-  opacity: 0.89;
+}
+.brand,
+#intro img {
+  filter: var(--ink-filter);
 }
 header {
   border-bottom: 1px solid #e8dacb;
@@ -154,7 +173,7 @@ nav {
   box-shadow: 0 6px 12px #63422016;
 }
 .primary:hover:not(:disabled) {
-  background: #623b23;
+  background: #754527;
   color: white;
 }
 .border {
@@ -193,7 +212,9 @@ nav {
   inset: 0;
   background:
     linear-gradient(90deg, #fffaf2bf, transparent 65%),
+    linear-gradient(#603e27, #603e27),
     url(hero.webp) center center/cover no-repeat;
+  background-blend-mode: normal, screen, normal;
   z-index: -1;
 }
 .hero .wrap {
@@ -252,7 +273,7 @@ h1 svg,
 }
 .hero p {
   font-size: clamp(16px, 1.3vw, 20px);
-  color: #614c3f;
+  color: var(--ink);
   line-height: 1.55;
 }
 .actions {
@@ -477,13 +498,13 @@ dialog {
   border-radius: 25px;
   padding: 0 32px 32px;
   overscroll-behavior: contain;
-  box-shadow: 0 16px 70px #321e1530;
+  box-shadow: 0 16px 70px #8c603d33;
 }
 dialog[open] {
   animation: appear 0.25s;
 }
 dialog::backdrop {
-  background: #30241866;
+  background: var(--veil);
   backdrop-filter: blur(4px);
 }
 dialog.calc {
@@ -718,7 +739,7 @@ input[type="checkbox"] {
   padding-left: 17px;
 }
 .progress p {
-  color: #8e7d6b;
+  color: var(--muted);
 }
 .progress p.done {
   color: var(--warm);
@@ -820,7 +841,9 @@ input[type="checkbox"] {
   .hero:before {
     background:
       linear-gradient(#fbf4e9 0%, #fbf4e9 46%, transparent 73%),
+      linear-gradient(#603e27, #603e27) right bottom/100% 55% no-repeat,
       url(hero.webp) right bottom/auto 55% no-repeat;
+    background-blend-mode: normal, screen, normal;
   }
   .hero .wrap {
     padding: 38px 0 230px;
@@ -1044,4 +1067,192 @@ dialog[aria-busy="true"] .top:after {
   from {
     clip-path: inset(0 100% -35% 0);
   }
+}
+
+/* Рукописная навигация. Локальный шрифт Caveat, лицензия в Caveat-OFL.txt. */
+@font-face {
+  font-family: "Studio Caveat";
+  src: url(caveat.woff2) format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
+dialog.studio-menu {
+  --paper-ink: #fff8e9;
+  --gold: #ffe1b9;
+  --menu-brown: #714a33;
+  width: min(100%, 495px);
+  color: var(--paper-ink);
+  background-color: var(--menu-brown);
+  background-image: linear-gradient(140deg, #805436c9, #653d2861 56%, #4d3121a8), url(grain.webp);
+  background-blend-mode: normal, soft-light;
+  border: 1px solid #deb78191;
+  padding: 0 clamp(20px, 6vw, 35px) calc(24px + env(safe-area-inset-bottom));
+  box-shadow: 0 -12px 70px #6942253b, inset 0 1px #fff3da35;
+  overflow-x: hidden;
+}
+.studio-menu::backdrop {
+  background: #59321f69;
+  backdrop-filter: blur(7px);
+}
+.studio-menu .top {
+  position: relative;
+  padding: 16px 0 6px;
+  background: transparent;
+  gap: 6px;
+}
+.studio-menu #tag {
+  color: var(--gold);
+  font: 12px/1.3 Georgia, serif;
+  letter-spacing: 0.13em;
+}
+.studio-menu .top button {
+  min-width: 42px;
+  height: 42px;
+  color: var(--paper-ink);
+  border: 1px solid #ffebc854;
+  background: #ffefd50f;
+}
+.studio-menu .top button:hover {
+  background: #ffefd525;
+  transform: rotate(7deg);
+}
+.studio-menu #page {
+  font: 400 clamp(25px, 7vw, 31px)/1.13 "Studio Caveat", "Segoe Print", cursive;
+  animation: none;
+}
+.studio-menu #page h2 {
+  width: fit-content;
+  position: relative;
+  margin: 0 auto 20px;
+  font: 400 1.86em/1 "Studio Caveat", "Segoe Print", cursive;
+  letter-spacing: 0;
+}
+.studio-menu #title svg {
+  position: absolute;
+  width: 115%;
+  height: 16px;
+  left: -7.5%;
+  bottom: -11px;
+  color: var(--gold);
+  stroke-width: 1.85;
+  stroke-dasharray: 1;
+}
+.studio-menu #page .menu-links a {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  gap: clamp(10px, 3.7vw, 17px);
+  min-height: clamp(50px, 7.3dvh, 68px);
+  padding: 8px 4px;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 180ms, color 180ms, transform 180ms;
+}
+.menu-link {
+  border-bottom: 1px solid #efd6ab47;
+}
+.menu-link svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.65;
+  color: var(--gold);
+  transition: transform 230ms;
+}
+.menu-link .menu-arrow {
+  margin-left: auto;
+  width: 21px;
+}
+.studio-menu #page .menu-contact {
+  background: #fff2df;
+  border: 1px solid #ffe6bc;
+  justify-content: center;
+  margin-top: 24px;
+  color: #684229;
+  border-radius: 32px;
+  font-size: 0.96em;
+  min-height: 53px;
+}
+.studio-menu .menu-link:is(:hover, :focus-visible, :active) {
+  color: #ffe2b1;
+  background-color: #ffefd50b;
+}
+.menu-link:is(:hover, :focus-visible, :active) .menu-arrow {
+  transform: translateX(4px);
+}
+.menu-link:is(:hover, :focus-visible, :active) svg:first-child {
+  transform: rotate(-7deg);
+}
+.studio-menu #page .menu-contact:is(:hover, :focus-visible, :active) {
+  background-color: #f7dbb2;
+}
+.studio-menu #page .menu-links a:active {
+  transform: scale(0.975);
+}
+.studio-menu :focus-visible {
+  outline-color: var(--gold);
+}
+@media (max-width: 700px) {
+  dialog.studio-menu {
+    margin: auto auto 0;
+    border-radius: 26px 26px 0 0;
+  }
+  /* На телефоне эти ссылки уже есть в нижней панели. */
+  .studio-menu #page .menu-links a[href="#price"],
+  .studio-menu #page .menu-links a[href="#reviews"] {
+    display: none;
+  }
+  .dock {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    padding: 8px env(safe-area-inset-right) calc(8px + env(safe-area-inset-bottom)) env(safe-area-inset-left);
+  }
+  .dock > * {
+    font-size: clamp(10px, 3vw, 12px);
+    min-height: 46px;
+    align-content: center;
+    border-radius: 14px;
+    gap: 3px;
+  }
+  .dock > *:active {
+    transform: scale(0.94);
+  }
+  .dock svg {
+    transition: transform 200ms;
+  }
+  .dock > :is(:hover, :focus-visible, :active) svg {
+    transform: translateY(-2px);
+  }
+  .dock [aria-current="location"] {
+    color: var(--accent);
+    background-color: #f3e7d8;
+  }
+}
+@media (max-width: 355px) {
+  .studio-menu #page { font-size: 23px; }
+  .studio-menu #tag { font-size: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.studio-menu[open] {
+    animation: menu-open 280ms cubic-bezier(.2,.8,.24,1);
+  }
+  .studio-menu #title svg {
+    animation: draw 530ms 100ms both ease-out;
+  }
+  .menu-links a {
+    animation: menu-line 270ms ease-out backwards;
+  }
+  .menu-links a:nth-child(2) { animation-delay: 35ms; }
+  .menu-links a:nth-child(3) { animation-delay: 70ms; }
+  .menu-links a:nth-child(4) { animation-delay: 105ms; }
+  .menu-links a:nth-child(5) { animation-delay: 140ms; }
+  .menu-links a:nth-child(6) { animation-delay: 175ms; }
+  .menu-links a:nth-child(7) { animation-delay: 210ms; }
+}
+@keyframes menu-line {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes menu-open {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
 }
