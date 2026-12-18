@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f7eee2" />
+    <title>The Calligrapher’s Studio · Рукописные работы</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icon192.png" />
+    <link rel="icon" href="icon192.png" />
+    <link rel="preload" href="hero.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <script async src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="book.css" />
+    <script defer src="reviews.js"></script>
+    <script defer src="legal.js"></script>
+    <script defer src="app.js?v=book"></script>
+  </head>
+  <body data-live>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="pen" viewBox="0 0 32 32">
+          <path d="M25 3l4 4-6 6-4-4zM19 9 8 12 3 29l17-5 3-11M3 29l9-9M17 7l8 8" />
+          <circle cx="13.8" cy="18.2" r="2.3" />
+        </symbol>
+        <symbol id="user" viewBox="0 0 32 32">
+          <circle cx="16" cy="10" r="6.1" />
+          <path d="M5 28v-2a11 8 0 0 1 22 0v2" />
+        </symbol>
+        <symbol id="book" viewBox="0 0 32 32">
+          <rect x="6" y="3" width="21" height="26" rx="3" />
+          <path d="M3 8h6M3 13h6M3 19h6M3 24h6M14 9h8M14 14h8M14 19h5" />
+        </symbol>
+        <symbol id="time" viewBox="0 0 32 32">
+          <path d="M28 15a12 12 0 1 0-5 11M16 8v9l6 2M24 13l4 4 3-5" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 32 32">
+          <path d="m16 2 4.3 9 10 1.4-7.3 7 1.8 10-8.8-5-8.8 5 1.8-10-7.3-7L12 11z" />
+        </symbol>
+        <symbol id="shield" viewBox="0 0 32 32">
+          <path d="M16 2Q10 6 4 7v7q0 10 12 16 12-6 12-16V7Q22 6 16 2ZM10 15l4 4 8-8" />
+        </symbol>
+        <symbol id="list" viewBox="0 0 32 32"><path d="M4 8h24M4 16h24M4 24h24" /></symbol>
+        <symbol id="close" viewBox="0 0 32 32"><path d="m6 6 20 20M26 6 6 26" /></symbol>
+        <symbol id="file" viewBox="0 0 32 32">
+          <path d="M6 3h13l7 7v19H6zM18 3v8h8M11 16h10M11 21h10" />
+        </symbol>
+        <symbol id="send" viewBox="0 0 32 32">
+          <path d="M2 14 29 3l-5 26-10-8-5 4 1-7zM10 18l12-9-8 12" />
+        </symbol>
+        <symbol id="home" viewBox="0 0 32 32">
+          <path d="M3 15 16 4l13 11M6 13v15h7V18h6v10h7V13" />
+        </symbol>
+        <symbol id="calc" viewBox="0 0 32 32">
+          <rect x="5" y="2" width="22" height="28" rx="4" />
+          <path d="M10 8h12v4H10zm0 10h1m4.5 0h1m4.5 0h1m-12 6h1m4.5 0h1m4.5 0h1" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 32 32"><path d="M3 16h25m-10-10 10 10-10 10" /></symbol>
+      </defs>
+    </svg>
+    <div id="intro">
+      <img src="logo.webp" alt="" /><svg viewBox="0 0 200 20">
+        <path pathLength="1" d="M3 17Q91 -5 196 8Q147 7 110 16" />
+      </svg>
+    </div>
+    <header>
+      <div class="wrap bar">
+        <a href="#home" aria-label="На главную"
+          ><img class="brand" src="logo.webp" alt="The Calligrapher’s Studio"
+        /></a>
+        <nav>
+          <a href="#services">Услуги</a><a href="#price">Прайс-лист</a
+          ><a href="#gallery">Примеры работ</a><a href="#reviews">Отзывы</a>
+        </nav>
+        <a
+          class="contact"
+          aria-label="Связаться со студией"
+          href="https://t.me/THE_CALLIGRAPHER_STUDIO"
+          target="_blank"
+          rel="noopener"
+          ><svg><use href="#send" /></svg><span>Связаться</span></a
+        >
+        <button class="border profile" data-do="profile">
+          <svg><use href="#user" /></svg><span>Личный кабинет</span>
+        </button>
+        <button class="menu" aria-label="Меню" data-do="menu">
+          <svg><use href="#list" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="home">
+      <div id="notice" hidden></div>
+      <section class="hero">
+        <div class="wrap">
+          <div class="eyebrow"><span></span>Студия рукописных работ</div>
+          <h1>
+            Конспекты и рефераты<br /><em
+              >вашим почерком<svg viewBox="0 0 430 25" preserveAspectRatio="none">
+                <path pathLength="1" d="M4 20 Q224 -9 425 11 Q306 6 264 21" /></svg
+            ></em>
+          </h1>
+          <p>
+            Робот перепишет текст в тетрадь или на листы А4. <br />Выберите почерк студии или пришлите
+            свой образец.
+          </p>
+          <div class="actions">
+            <button class="primary" data-do="order">
+              Оформить заказ <svg><use href="#arrow" /></svg></button
+            ><button class="border" data-do="calc">
+              <svg><use href="#calc" /></svg>Рассчитать цену
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="services">
+        <div class="heading">
+          <h2>Что нужно <em>написать?</em></h2>
+          <a href="#price"
+            >Весь прайс <svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div id="work"></div>
+      </section>
+      <section class="paper block" id="price">
+        <div class="wrap">
+          <div class="eyebrow"><span></span>Стоимость работ</div>
+          <h2>Прайс-лист</h2>
+          <div class="columns" id="rates"></div>
+          <div class="rule">
+            <svg><use href="#pen" /></svg>
+            <div>
+              <b>Строгое правило:</b>
+              <strong>Работаем только в своих тетрадях и своими ручками.</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block" id="gallery">
+        <div class="eyebrow"><span></span>Примеры работ</div>
+        <h2>Почерк <em>студии</em></h2>
+        <p>Так робот пишет без персональной настройки. Свой образец присылать не нужно.</p>
+        <div id="examples"></div>
+      </section>
+      <section id="handwriting" class="block paper">
+        <div class="wrap guide">
+          <div>
+            <div class="eyebrow"><span></span>Индивидуальная настройка</div>
+            <h2>Собственный <em>почерк</em></h2>
+            <p>
+              По вашему образцу мы настраиваем движения ручки. Робот повторяет форму букв и наклон
+              строки. Почерк будет похож на ваш, хотя отдельные соединения могут отличаться.
+            </p>
+            <ol>
+              <li>
+                <b>Напишите весь алфавит.</b> На чистой странице пишите привычным почерком. Рядом с
+                каждой заглавной буквой поставьте строчную. Не пропустите Ёё, Ъъ и Ьь.
+              </li>
+              <li>
+                <b>Добавьте две строки текста.</b> Так мы увидим соединения букв и интервалы. Если в
+                работе есть числа, допишите цифры от 0 до 9.
+              </li>
+              <li>
+                <b>Сфотографируйте лист сверху.</b> Расправьте страницу и снимите при ровном свете.
+                Проверьте резкость и края. Не добавляйте подпись, фамилию и другие личные данные.
+              </li>
+              <li>
+                <b>Прикрепите файл.</b> В профиле или на втором шаге заказа загрузите JPG, PNG или PDF
+                до 15 МБ. Выберите «Добавить мой» и проверьте, что образец прикреплён к заказу.
+              </li>
+            </ol>
+            <p>
+              Загрузка бесплатна. За настройку в первом заказе берём
+              <strong id="handPrice">500 ₽</strong>. После подтверждения администратором выбирайте «Мой
+              из базы» без повторной доплаты.
+            </p>
+            <button class="primary" data-do="profile">
+              Перейти в профиль <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+          <div class="worksheet">
+            <figure>
+              <img
+                src="note5.webp"
+                loading="lazy"
+                alt="Иллюстрация к упражнению с прописными буквами"
+              />
+            </figure>
+            <h3>Образец для переписывания</h3>
+            <p id="alphabet">
+              Аа Бб Вв Гг Дд Ее Ёё Жж Зз Ии Йй Кк Лл Мм Нн Оо Пп Рр Сс Тт Уу Фф Хх Цц Чч Шш Щщ Ъъ Ыы Ьь
+              Ээ Юю Яя
+            </p>
+            <p class="phrase">
+              Утром я открыл окно и услышал птиц.<br />На столе лежали тетрадь и ручка.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="block wrap" id="reviews">
+        <div class="heading">
+          <h2>Отзывы <em>клиентов</em></h2>
+          <div class="turns">
+            <button aria-label="Предыдущий отзыв" data-do="prevReview">
+              <svg><use href="#arrow" /></svg>
+            </button>
+            <button aria-label="Следующий отзыв" data-do="nextReview">
+              <svg><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <p class="sub" id="reviewInfo">
+          Демонстрационные отзывы и сгенерированные иллюстрации. Реальные отзывы пока не опубликованы.
+        </p>
+        <div id="reviewList" tabindex="0" aria-label="Лента отзывов"></div>
+      </section>
+      <section class="block wrap" id="faq">
+        <h2>Частые <em>вопросы</em></h2>
+        <details>
+          <summary>Как посчитать объём?</summary>
+          Одна страница исходного текста занимает две тетрадные страницы или одну сторону А4. Для А4
+          считаем целые листы с двухсторонней записью.
+        </details>
+        <details>
+          <summary>Можно заказать без готового текста?</summary>
+          Да. Выберите «Есть тема» и укажите тему и число страниц. Если темы ещё нет, выберите «Нет
+          темы» и укажите предмет или направление. Студия согласует название с вами. Доплату покажем до
+          подтверждения заказа.
+        </details>
+        <details>
+          <summary>Как оплатить заказ?</summary>
+          Подтвердите расчёт, переведите сумму по СБП и загрузите чек на странице заказа. После проверки
+          статус обновится здесь и в Telegram.
+        </details>
+        <details>
+          <summary>Где забрать работу?</summary>
+          Можно забрать самостоятельно или договориться с администратором о доставке. Её стоимость
+          рассчитывается отдельно.
+        </details>
+        <details>
+          <summary>Как установить сайт на телефон?</summary>
+          Откройте сайт в обычном браузере. На iPhone выберите «Поделиться» и «На экран Домой». На
+          Android откройте меню браузера и выберите установку приложения или добавление на главный
+          экран.
+        </details>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap bar">
+        <img class="brand" src="logo.webp" alt="The Calligrapher’s Studio" />
+        <div class="documents">
+          <button data-do="privacy">Политика конфиденциальности</button>
+          <button data-do="policy">Политика обработки персональных данных</button>
+          <button data-do="consent">Согласие на обработку персональных данных</button>
+        </div>
+        <a class="contact" href="https://t.me/THE_CALLIGRAPHER_STUDIO" target="_blank" rel="noopener"
+          ><svg><use href="#send" /></svg>Связаться со студией</a
+        >
+      </div>
+    </footer>
+    <div class="dock">
+      <a href="#home"
+        ><svg><use href="#home" /></svg>Главная</a
+      ><button data-do="calc">
+        <svg><use href="#calc" /></svg>Калькулятор</button
+      ><button data-do="orders">
+        <svg><use href="#book" /></svg>Заказы</button
+      ><button data-do="profile">
+        <svg><use href="#user" /></svg>Профиль
+      </button>
+    </div>
+    <dialog id="panel" aria-labelledby="title">
+      <div class="top">
+        <small id="tag"></small
+        ><button aria-label="Закрыть" data-do="close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="page"></div>
+      <div id="error" role="alert"></div>
+    </dialog>
+    <dialog id="legal" aria-labelledby="docTitle">
+      <div class="top">
+        <small>Документы студии</small
+        ><button aria-label="Закрыть документ" data-do="docClose">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <article></article>
+    </dialog>
+    <dialog id="photo" aria-label="Просмотр фотографии">
+      <button data-do="photoClose" aria-label="Закрыть фото">
+        <svg><use href="#close" /></svg>
+      </button>
+      <img alt="" />
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
