@@ -34,6 +34,24 @@
         <symbol id="time" viewBox="0 0 32 32">
           <path d="M28 15a12 12 0 1 0-5 11M16 8v9l6 2M24 13l4 4 3-5" />
         </symbol>
+        <symbol id="price-tag" viewBox="0 0 32 32">
+          <path d="M4 6a2 2 0 0 1 2-2h10l12 12a2.5 2.5 0 0 1 0 3.5L19.5 28a2.5 2.5 0 0 1-3.5 0L4 16Z"/>
+          <circle cx="10.5" cy="10.5" r="2"/>
+          <path d="m14 20 6-6"/>
+        </symbol>
+        <symbol id="feedback" viewBox="0 0 32 32">
+          <path d="M10 4h12a6 6 0 0 1 6 6v9a6 6 0 0 1-6 6h-8l-7 4v-5a6 6 0 0 1-3-5v-9a6 6 0 0 1 6-6Z"/>
+          <path d="m16 8.5 1.9 3.8 4.1.6-3 2.9.7 4.2-3.7-2-3.7 2 .7-4.2-3-2.9 4.1-.6Z"/>
+        </symbol>
+        <symbol id="prints" viewBox="0 0 32 32">
+          <rect x="4" y="5" width="24" height="22" rx="4"/>
+          <circle cx="11" cy="12" r="2.4"/>
+          <path d="M5 23l7-6 4 3 6-7 6 7"/>
+        </symbol>
+        <symbol id="questions" viewBox="0 0 32 32">
+          <circle cx="16" cy="16" r="12"/>
+          <path d="M12 12a4 4 0 0 1 8 0c0 3-4 3.5-4 6M16 22v.4"/>
+        </symbol>
         <symbol id="star" viewBox="0 0 32 32">
           <path d="m16 2 4.3 9 10 1.4-7.3 7 1.8 10-8.8-5-8.8 5 1.8-10-7.3-7L12 11z" />
         </symbol>
@@ -83,7 +101,7 @@
         <button class="border profile" data-do="profile">
           <svg><use href="#user" /></svg><span>Личный кабинет</span>
         </button>
-        <button class="menu" aria-label="Меню" data-do="menu">
+        <button class="menu" aria-label="Меню" aria-haspopup="dialog" aria-controls="panel" data-do="menu">
           <svg><use href="#list" /></svg>
         </button>
       </div>
@@ -257,13 +275,15 @@
         >
       </div>
     </footer>
-    <div class="dock">
+    <div class="dock" role="navigation" aria-label="Быстрая навигация">
       <a href="#home"
         ><svg><use href="#home" /></svg>Главная</a
       ><button data-do="calc">
         <svg><use href="#calc" /></svg>Калькулятор</button
-      ><button data-do="orders">
-        <svg><use href="#book" /></svg>Заказы</button
+      ><a href="#price">
+        <svg aria-hidden="true"><use href="#price-tag" /></svg>Прайс</a
+      ><a href="#reviews">
+        <svg aria-hidden="true"><use href="#feedback" /></svg>Отзывы</a
       ><button data-do="profile">
         <svg><use href="#user" /></svg>Профиль
       </button>
